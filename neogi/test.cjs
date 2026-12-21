@@ -1,0 +1,26 @@
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const {PGlite}=require('@electric-sql/pglite')
+;(async()=>{
+ const db=new PGlite()
+ await db.exec(`create role anon; create role authenticated; create schema auth; create function auth.uid() returns uuid language sql as $$select current_setting('test.uid')::uuid$$;
+ create table profiles(id uuid primary key,display_name text,active bool);create table entries(id uuid,title text,status text);create table spaces(id uuid,name text);`)
+ await db.exec(fs.readFileSync('db/instalar.sql','utf8'))
+ const [a,b,c,d]=Array.from({length:4},()=>crypto.randomUUID())
+ for(const u of [a,b,c,d])await db.query('insert into profiles values($1,$2,$3)',[u,'Ejemplo',u!==d])
+ const login=u=>db.exec("set role authenticated;set test.uid='"+u+"'")
+ const api=async(op,args={})=>(await db.query('select public.neogi_v1($1,$2) as result',[op,args])).rows[0].result
+ await login(a);const chat=await api('group',{members:[b]})
+ const nonce=crypto.randomUUID()
+ await api('send',{chat,text:'40 sillas',nonce});await api('send',{chat,text:'40 sillas',nonce})
+ assert.equal((await api('history',{chat})).length,1)
+ await api('order',{chat,post:1,assignee:b})
+ await assert.rejects(api('advance',{chat,post:1,step:0}))
+ await login(c);await assert.rejects(api('history',{chat}));await login(d);await assert.rejects(api('sync'))
+ await login(b);assert.equal((await api('sync')).rooms[0].unread,2)
+ assert.equal(await api('seen',{chat,last:3}),0)
+ await api('issue',{chat,post:1,step:0,reason:'Demora'});await assert.rejects(api('advance',{chat,post:1,step:0}))
+ await api('resolve',{chat,post:1,step:0})
+ for(let step=0;step<4;step++){assert.equal((await api('pending',{chat})).length,1);await api('advance',{chat,post:1,step})}
+ assert.equal((await api('pending',{chat})).length,0)
+ console.log('OK · permisos, duplicados, lectura, incidentes y devoluciones');await db.close()
+})().catch(e=>{console.error(e.message,e.where);process.exit(1)})
