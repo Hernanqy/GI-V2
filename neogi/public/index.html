@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>neoGI · Chat de Cultura</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="start"><form id="login">
+<img src="/icon-192.png" alt="" width="66" height="66"><h1>neoGI</h1><p>Cultura · Olavarría</p>
+<label>Usuario de GI<input id="user" autocomplete="username" autocapitalize="none" required></label>
+<label>Contraseña<input id="password" type="password" autocomplete="current-password" required></label>
+<button class="primary full" id="signin">Ingresar</button>
+<p id="error" role="status"></p>
+<button type="button" class="secondary full" data-action="install">Instalar en el celular</button>
+<button type="button" class="full secondary" data-action="share">Compartir enlace</button>
+</form></section><main id="app" class="list" hidden>
+  <aside id="sidebar">
+    <div class="brand row">
+      <svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true"><path fill="#06695b" d="M4 19A17 17 0 0 1 21 2h3a17 17 0 1 1 0 34h-8l-11 6 2-13a19 19 0 0 1-3-10Z"/><path fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round" d="M14 24v-6a6 6 0 0 1 12 0v6"/><circle cx="35" cy="31" r="7.8" fill="#ffbe51" stroke="white" stroke-width="2.6"/></svg>
+      <div><strong>neo<span>GI</span></strong><small>Cultura · Olavarría</small></div>
+      <button class="icon push" data-action="help" aria-label="Instalación y avisos" data-icon="info"></button>
+    </div>
+    <div class="row chatTitle"><h1>Chats</h1><button class="icon push pale" data-action="compose" data-icon="edit" aria-label="Nuevo chat"></button></div>
+    <label class="search row"><span data-icon="search"></span><input placeholder="Buscar chats" aria-label="Buscar chats" id="search" type="search"></label>
+    <div id="rooms"></div>
+    <div id="sideProfile"></div>
+  </aside>
+  <section id="chat">
+    <header class="row" id="head"></header>
+    <div id="thread" role="log" aria-label="Conversación"><div id="flow"></div></div>
+    <footer>
+      <div id="reply"></div>
+      <form id="composer" class="row">
+        <button class="icon" type="button" data-action="neo" data-icon="plus" aria-label="Consultar a NEO"></button>
+        <textarea id="msg" rows="1" maxlength="3000" placeholder="Escribí un mensaje" aria-label="Mensaje"></textarea>
+        <button type="submit" id="submit" class="round"></button>
+      </form>
+      <div id="record" hidden></div>
+    </footer>
+  </section>
+</main>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
